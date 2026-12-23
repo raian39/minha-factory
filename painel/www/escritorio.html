@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha Factory · Escritório</title>
+<link rel="stylesheet" href="painel.css">
+<link rel="stylesheet" href="escritorio.css">
+</head>
+<body class="esc">
+<div class="fundo"></div>
+
+<header class="topo">
+  <div class="marca">
+    <div class="logo"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Minha Factory</h1>
+      <p class="sub">o escritório</p>
+    </div>
+  </div>
+  <div class="topo-dir">
+    <label class="seguir"><input type="checkbox" id="seguir" checked> seguir o trabalho</label>
+    <a class="navlink" href="index.html">📊 Painel</a>
+    <select id="projeto" aria-label="Projeto"></select>
+    <div class="aovivo" id="aovivo"><i></i><span>conectando…</span></div>
+  </div>
+</header>
+
+<main class="esc-main">
+  <!-- planta do prédio -->
+  <nav class="planta" id="planta" aria-label="Planta do prédio"></nav>
+
+  <!-- as salas -->
+  <div class="predio">
+    <button class="seta esq" id="ant" aria-label="Sala anterior">‹</button>
+    <div class="janela-predio"><div class="trilha" id="trilha"></div></div>
+    <button class="seta dir" id="prox" aria-label="Próxima sala">›</button>
+  </div>
+
+  <div class="letreiro" id="letreiro"></div>
+  <p class="dica">← → para trocar de sala · clique num funcionário para ver o trabalho dele</p>
+</main>
+
+<div class="veu" id="veu"></div>
+<aside class="gaveta" id="gaveta" aria-hidden="true">
+  <div class="gaveta-cab">
+    <div><h3 id="gavetaTitulo"></h3><div class="abas" id="gavetaAbas"></div></div>
+    <button id="fechar" aria-label="Fechar">✕</button>
+  </div>
+  <div class="gaveta-corpo" id="gavetaCorpo"></div>
+</aside>
+
+<script src="comum.js"></script>
+<script src="escritorio.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha Factory · Painel</title>
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+<div class="fundo"></div>
+
+<header class="topo">
+  <div class="marca">
+    <div class="logo"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Minha Factory</h1>
+      <p class="sub">linha de produção de software</p>
+    </div>
+  </div>
+  <div class="topo-dir">
+    <a class="navlink" href="escritorio.html">🏢 Escritório</a>
+    <select id="projeto" aria-label="Projeto"></select>
+    <div class="aovivo" id="aovivo"><i></i><span>conectando…</span></div>
+  </div>
+</header>
+
+<main>
+  <!-- Fases A / B / C -->
+  <section class="fases" id="fases"></section>
+
+  <!-- Alerta quando a fábrica está esperando o humano -->
+  <section id="alerta"></section>
+
+  <div class="grade">
+    <!-- Progresso geral -->
+    <section class="card progresso">
+      <h2>Progresso do PRD</h2>
+      <div class="anel-wrap">
+        <svg viewBox="0 0 120 120" class="anel">
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" class="anel-trilho"/>
+          <circle cx="60" cy="60" r="52" class="anel-valor" id="anelValor"/>
+        </svg>
+        <div class="anel-texto"><b id="pct">0%</b><span id="pctSub">0 de 0 issues</span></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <!-- Job atual -->
+    <section class="card linha">
+      <div class="linha-cab">
+        <h2>Agora na linha</h2>
+        <span class="tag" id="linhaTag"></span>
+      </div>
+      <div id="linha"></div>
+    </section>
+  </div>
+
+  <!-- Quadro de issues -->
+  <section class="card">
+    <div class="linha-cab">
+      <h2>Quadro de issues</h2>
+      <span class="legenda"><i class="r-low"></i>baixo <i class="r-med"></i>médio <i class="r-high"></i>alto</span>
+    </div>
+    <div class="quadro" id="quadro"></div>
+  </section>
+
+  <div class="grade grade-baixo">
+    <section class="card">
+      <h2>Atividade recente</h2>
+      <ol class="feed" id="feed"></ol>
+    </section>
+    <section class="card">
+      <h2>Issues concluídas</h2>
+      <div id="historico"></div>
+    </section>
+  </div>
+</main>
+
+<aside class="gaveta" id="gaveta" aria-hidden="true">
+  <div class="gaveta-cab">
+    <div><h3 id="gavetaTitulo"></h3><div class="abas" id="gavetaAbas"></div></div>
+    <button id="fechar" aria-label="Fechar">✕</button>
+  </div>
+  <div class="gaveta-corpo" id="gavetaCorpo"></div>
+</aside>
+<div class="veu" id="veu"></div>
+
+<footer>somente leitura · lê <code>execucoes/</code> e <code>projetos/</code> · atualiza a cada 2 s</footer>
+<script src="comum.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
