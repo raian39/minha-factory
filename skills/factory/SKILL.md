@@ -48,10 +48,12 @@ O caminho do projeto vem de `ficha.sh get <projeto> caminho`. A pasta do job vem
 ## `factory status [projeto]`
 Rode `status.sh [projeto]` e mostre o resultado.
 
-## `factory novo-projeto <nome> <caminho> <tipo> [usuario/repo]`
+## `factory novo-projeto <nome> <caminho> <tipo> <usuario/repo>`
 1. O `<tipo>` é uma pasta de `templates/` (hoje: backend, frontend, library, software). Se o usuário não disser o tipo, **pergunte**: não escolha por ele.
-2. Rode `novo-projeto.sh <nome> <caminho> <tipo> [usuario/repo]`.
-3. Só use `--criar-repo` se o usuário pedir explicitamente para criar o repositório no GitHub.
+2. O `<usuario/repo>` é **obrigatório**. Se o usuário não disser, **pergunte**. Não invente nome de repositório.
+3. Rode `novo-projeto.sh <nome> <caminho> <tipo> <usuario/repo>`. O script faz o commit inicial e envia para a `main`.
+   - Falhou com "não existe no GitHub" → pergunte se o usuário quer que a fábrica crie o repositório privado. Só com um "sim" explícito rode de novo com `--criar-repo`.
+   - Falhou com "já tem conteúdo" → é projeto existente: ofereça `factory registrar`.
 4. Mostre os próximos passos que o script imprimiu.
 
 ## `factory registrar <nome> <caminho> [usuario/repo]`

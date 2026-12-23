@@ -98,7 +98,7 @@ exigir_tipo() {  # <tipo>
   [ -n "$t" ] && [ -f "$TEMPLATES_DIR/$t/arquitetura.md" ] || \
     die "tipo inválido: '${t}'. Use um destes: $(tipos_projeto | tr '\n' ' ')"
 }
-# Cria no projeto SÓ o que falta: CLAUDE.md, checks.sh e docs/arquitetura/<tipo>.md. Nunca sobrescreve.
+# Cria no projeto SÓ o que falta: CLAUDE.md, checks.sh, docs/arquitetura/<tipo>.md e .gitattributes. Nunca sobrescreve.
 criar_minimos() {  # <pasta-do-projeto> <nome> <tipo>
   local dir="$1" nome="$2" tipo="$3"
   mkdir -p "$dir/docs/produto/features" "$dir/docs/arquitetura"
@@ -141,6 +141,17 @@ EOF
   if ! ls "$dir"/docs/arquitetura/*.md >/dev/null 2>&1; then
     cp "$TEMPLATES_DIR/$tipo/arquitetura.md" "$dir/docs/arquitetura/$tipo.md"
     echo "  + docs/arquitetura/$tipo.md"
+  fi
+  if [ ! -f "$dir/.gitattributes" ]; then
+    cat > "$dir/.gitattributes" <<'EOF'
+# Fim de linha Unix (LF): o checks.sh e os scripts quebram no bash com CRLF ($'\r').
+* text=auto eol=lf
+
+# Arquivos do Windows (cmd.exe) com CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+EOF
+    echo "  + .gitattributes"
   fi
 }
 

@@ -12,7 +12,20 @@ falta=()
 [ -f "$dir/checks.sh" ]            || falta+=("checks.sh")
 [ -f "$dir/docs/produto/prd.md" ]  || falta+=("docs/produto/prd.md")
 if ! ls "$dir"/docs/arquitetura/*.md >/dev/null 2>&1; then falta+=("docs/arquitetura/*.md"); fi
-git -C "$dir" rev-parse >/dev/null 2>&1 || falta+=("repositório git (git init)")
+if ! git -C "$dir" rev-parse >/dev/null 2>&1; then
+  falta+=("repositório git (git init)")
+elif ! git -C "$dir" remote get-url origin >/dev/null 2>&1; then
+  falta+=("remoto 'origin' apontando para o GitHub (git remote add origin https://github.com/<usuario>/<repo>.git)")
+elif [ -z "$(git -C "$dir" ls-remote --heads origin 2>/dev/null)" ]; then
+  falta+=("commit inicial no GitHub: a branch principal não existe no remoto (git push -u origin main), ou não consegui acessar o GitHub")
+else
+  [ -z "$(git -C "$dir" status --porcelain)" ] || \
+    falta+=("mudanças não commitadas no projeto (git add -A && git commit && git push)")
+  if git -C "$dir" rev-parse -q --verify '@{u}' >/dev/null 2>&1; then
+    [ "$(git -C "$dir" rev-list --count '@{u}..HEAD')" = "0" ] || \
+      falta+=("commits locais não enviados ao GitHub (git push)")
+  fi
+fi
 r="$(ficha_get "$projeto" repo)"
 { [ -n "$r" ] && [[ "$r" != *"<"* ]]; } || falta+=("'Repositório' na ficha projetos/$projeto.md")
 

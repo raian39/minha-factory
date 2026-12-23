@@ -41,7 +41,7 @@ Os outros scripts de `bin/` você não precisa rodar à mão: o Claude Code os e
 
 | Comando | O que faz |
 |---|---|
-| `factory novo-projeto <nome> <caminho> <tipo> [usuario/repo]` | Cria o projeto (CLAUDE.md, checks.sh e a arquitetura do tipo) e registra no portfólio |
+| `factory novo-projeto <nome> <caminho> <tipo> <usuario/repo>` | Cria o projeto (CLAUDE.md, checks.sh, a arquitetura do tipo e um `.gitattributes` com fim de linha LF), faz o commit inicial, envia ao GitHub e registra no portfólio. O repositório é obrigatório |
 | `factory registrar <nome> <caminho> [usuario/repo]` | Traz um projeto que já existe para a fábrica e confere o contrato |
 | `factory prd <projeto> <arquivo-prd>` | **Fase A**: confere o PRD, decompõe em issues, você aprova, cria as issues |
 | `factory run <projeto>` | **Fase B**: executa as issues na ordem; ao acabar, segue para a **Fase C** |
@@ -77,10 +77,11 @@ Para rodar o painel em outra porta, defina a variável de ambiente `PAINEL_PORTA
 ## Começando um produto novo
 
 1. Abra o ChatGPT (ou outro modelo), cole o conteúdo de `templates/prompt-ideacao.md` e converse até o PRD ficar completo.
-2. No Claude Code: `factory novo-projeto meu-app E:/projetos/meu-app backend`. O tipo é uma pasta de `templates/`: `backend`, `frontend`, `library` ou `software`.
-3. Salve o PRD em `E:/projetos/meu-app/docs/produto/prd.md`, crie o repositório no GitHub e coloque o endereço (`usuario/repo`) na linha **Repositório** da ficha `projetos/meu-app.md`.
+2. No Claude Code: `factory novo-projeto meu-app E:/projetos/meu-app backend usuario/meu-app`. O tipo é uma pasta de `templates/`: `backend`, `frontend`, `library` ou `software`. O repositório no GitHub é **obrigatório**: se ele já existe, precisa estar vazio; se não existe, peça para a fábrica criar (ela cria privado). O script faz o commit inicial e envia para a `main`.
+3. Salve o PRD em `E:/projetos/meu-app/docs/produto/prd.md`.
 4. Preencha o `CLAUDE.md` e o `docs/arquitetura/<tipo>.md`. O `checks.sh` de esqueleto falha de propósito: quem configura para a stack é a primeira issue, a de **fundação**, a única que pode alterá-lo.
-5. `factory prd meu-app docs/produto/prd.md` → depois `factory run meu-app`.
+5. Faça commit e envie (`git add -A && git commit -m "docs: PRD e arquitetura" && git push`). O contrato recusa projeto com mudança não commitada ou não enviada.
+6. `factory prd meu-app docs/produto/prd.md` → depois `factory run meu-app`.
 
 Para criar um tipo novo de projeto, crie `templates/<tipo>/arquitetura.md`.
 

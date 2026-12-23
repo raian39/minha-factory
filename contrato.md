@@ -15,7 +15,7 @@ A fábrica não conhece a implementação dos projetos. Ela só sabe **onde acha
 | `checks.sh` | Roda lint, tipos, testes e build. **Sai 0 = passou, qualquer outro código = falhou.** O *como* é do projeto |
 | `docs/produto/prd.md` | O PRD principal, no template da fábrica |
 | `docs/arquitetura/` | Pelo menos um arquivo `.md`. Projeto novo nasce com `<tipo>.md`, copiado de `templates/<tipo>/arquitetura.md` |
-| repositório git | O projeto é um repositório git com remoto no GitHub (linha **Repositório** na ficha) |
+| repositório git | O projeto é um repositório git com remoto `origin` no GitHub (linha **Repositório** na ficha), com a branch principal já enviada (pelo menos o commit inicial) e sem mudanças não commitadas ou não enviadas |
 
 ## Cresce com o tempo (recomendado)
 
