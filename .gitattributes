@@ -1,0 +1,6 @@
+# Scripts e docs com fim de linha Unix (LF): o Git Bash quebra com CRLF ($'\r').
+* text=auto eol=lf
+
+# Arquivos do Windows (cmd.exe) com CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
